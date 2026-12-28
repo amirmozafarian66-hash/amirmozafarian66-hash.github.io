@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>راهنمای تصویری اجرای دمو و فعال‌سازی لایسنس | سامانه پایش مصوبات</title>
+  <meta name="description" content="آموزش گام‌به‌گام اجرای نسخه دمو، استفاده از امکانات، و فعال‌سازی لایسنس نسخه اصلی سامانه پایش مصوبات." />
+  <meta name="theme-color" content="#1f5fd1" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/guide.css" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="صفحهٔ اصلی سامانه پایش مصوبات">
+        <img src="assets/img/logo.png" width="44" height="44" alt="" />
+        <span class="brand-text">
+          <strong data-product-short>سامانه پایش مصوبات</strong>
+          <small>راهنمای اجرا و فعال‌سازی</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="index.html">بازگشت به سایت</a>
+        <a class="btn btn-primary btn-sm" data-demo-link href="downloads/payesh-demo-1.3.4.zip" download>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+          دانلود دمو
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="g-main" id="main">
+    <div class="container">
+
+      <!-- هدر راهنما -->
+      <section class="g-hero">
+        <h1>راهنمای تصویری اجرای دمو و فعال‌سازی لایسنس</h1>
+        <p>
+          در این راهنما قدم‌به‌قدم می‌بینید چطور نسخه دمو را روی ویندوز، لینوکس/مک یا Docker اجرا کنید،
+          با حساب‌های نمونه وارد شوید و پس از خرید، همان نصب را با کلید لایسنس فعال نگه دارید.
+        </p>
+        <div class="g-badges">
+          <span class="g-badge">دورهٔ آزمایشی <span data-trial-days>۳</span> روزه با همهٔ امکانات</span>
+          <span class="g-badge">فعال‌سازی آفلاین با کلید PM1....</span>
+          <span class="g-badge">ویندوز / لینوکس / مک / Docker</span>
+          <span class="g-badge">کلید خصوصی فروشنده هرگز ارسال نمی‌شود</span>
+        </div>
+      </section>
+
+      <!-- جریان کلی -->
+      <section class="g-flow" aria-label="مراحل کلی">
+        <div class="g-step"><div class="num">۱</div><div><b>دانلود بسته دمو</b><span>از سایت، فایل ZIP</span></div></div>
+        <div class="g-step"><div class="num">۲</div><div><b>استخراج و اجرا</b><span>start-demo.bat یا Docker</span></div></div>
+        <div class="g-step"><div class="num">۳</div><div><b>استفادهٔ ۳ روزه</b><span>همهٔ امکانات فعال</span></div></div>
+        <div class="g-step"><div class="num">۴</div><div><b>دریافت کلید لایسنس</b><span>پس از خرید، PM1....</span></div></div>
+        <div class="g-step"><div class="num">۵</div><div><b>فعال‌سازی</b><span>قرار دادن در .env</span></div></div>
+      </section>
+
+      <!-- دو کارت اصلی -->
+      <div class="g-grid2">
+        <!-- کارت اجرای دمو -->
+        <section class="g-card">
+          <h2>مرحلهٔ ۱ — اجرای دمو <span class="g-pill">رایگان و بدون لایسنس</span></h2>
+          <p class="g-sub">مناسب زمانی که بستهٔ دمو را از سایت دانلود کرده‌اید و می‌خواهید روی سیستم خودتان یا سرور آزمایشی اجرا کنید.</p>
+
+          <ol class="g-steps-list">
+            <li>
+              <b>دانلود و استخراج کامل</b>
+              <p>فایل <code class="kbd">payesh-demo-1.3.4.zip</code> را دانلود کنید و با راست‌کلیک → <b>Extract All</b> از حالت فشرده خارج کنید. برنامه را داخل خود ZIP اجرا نکنید.</p>
+            </li>
+            <li>
+              <b>اجرای برنامه</b>
+              <p>در ویندوز روی <code class="kbd">start-demo.bat</code> دوبار کلیک کنید. در لینوکس/مک در ترمینال داخل پوشهٔ استخراج‌شده:</p>
+              <pre class="cmd"><code>chmod +x start-demo.sh
+./start-demo.sh</code></pre>
+              <p>یا با Docker (در همان پوشه):</p>
+              <pre class="cmd"><code>docker compose up --build -d</code></pre>
+            </li>
+            <li>
+              <b>باز کردن در مرورگر</b>
+              <p>آدرس <code class="kbd">http://localhost:3340</code> را باز کنید. پنجرهٔ اجرای برنامه را نبندید؛ سرور باید روشن بماند.</p>
+            </li>
+            <li>
+              <b>ورود با حساب نمونه</b>
+              <p>نام کاربری <code class="kbd">ceo</code> و رمز عبور <code class="kbd">Demo1234!</code>. سایر حساب‌ها برای آزمایش نقش‌ها: <code class="kbd">ahmadi</code>، <code class="kbd">karimi</code>، <code class="kbd">tehrani</code>، <code class="kbd">mohammadi</code>، <code class="kbd">sadeghi</code>، <code class="kbd">hosseini</code> (رمز همه: <code class="kbd">Demo1234!</code>).</p>
+            </li>
+          </ol>
+
+          <div class="g-note green">
+            <b>پیش‌نیازها و نکته‌ها</b>
+            Node.js نسخهٔ ۲۴ یا جدیدتر، یا Docker. در حالت Node بار اول برای نصب وابستگی‌ها به اینترنت نیاز است.
+            دورهٔ آزمایشی <span data-trial-days>۳</span> روزه از همین اولین اجرا شروع می‌شود؛ دادهٔ نمایشی ساختگی در پوشهٔ
+            <code class="kbd">data-demo</code> ساخته می‌شود و همهٔ امکانات فعال است.
+          </div>
+        </section>
+
+        <!-- کارت فعال‌سازی لایسنس -->
+        <section class="g-card">
+          <h2>مرحلهٔ ۲ — فعال‌سازی لایسنس <span class="g-pill blue">همان نصب، بدون نصب مجدد</span></h2>
+          <p class="g-sub">پس از پایان دورهٔ آزمایشی یا خرید نسخهٔ اصلی، کافی است کلید لایسنس را دریافت و در برنامه قرار دهید.</p>
+
+          <ol class="g-steps-list">
+            <li>
+              <b>کلید لایسنس را دریافت کنید</b>
+              <p>پس از خرید، یک رشتهٔ یک‌خطی با قالب <code class="kbd">PM1....</code> برای شما ارسال می‌شود. فقط همین کلید جابه‌جا می‌شود.</p>
+            </li>
+            <li>
+              <b>روش اول: قرار دادن در فایل <code class="kbd">.env</code></b>
+              <p>در پوشهٔ بسته از <code class="kbd">.env.example</code> یک کپی با نام <code class="kbd">.env</code> بسازید (مثلاً با Notepad) و خط زیر را در آن قرار دهید:</p>
+              <pre class="cmd"><code>LICENSE_KEY=PM1....</code></pre>
+            </li>
+            <li>
+              <b>برنامه را دوباره اجرا کنید</b>
+              <p>ویندوز: دوباره روی <code class="kbd">start-demo.bat</code> دوبار کلیک کنید. لینوکس/مک: <code class="kbd">./start-demo.sh</code>. Docker: <code class="kbd">docker compose up -d</code>.</p>
+            </li>
+            <li>
+              <b>فعال شدن را تأیید کنید</b>
+              <p>در پنجرهٔ اجرای برنامه پیام <code class="kbd">[لایسنس] فعال است | مجوزدار: ...</code> نمایش داده می‌شود و محدودیت دورهٔ آزمایشی برداشته می‌شود.</p>
+            </li>
+          </ol>
+
+          <div class="g-note purple">
+            <b>روش دوم (حرفه‌ای‌تر) — ذخیرهٔ کلید در فایل لایسنس</b>
+            در حالت Docker:
+            <pre class="cmd"><code>docker compose run --rm demo node scripts/license.js --activate "PM1...."
+docker compose up -d</code></pre>
+            در حالت Node مستقیم:
+            <pre class="cmd"><code>DATA_DIR=./data-demo node scripts/license.js --activate "PM1...."</code></pre>
+            در ویندوز PowerShell:
+            <pre class="cmd"><code>$env:DATA_DIR='./data-demo'; node scripts/license.js --activate "PM1...."</code></pre>
+            بررسی وضعیت لایسنس: <code class="kbd">docker compose run --rm demo node scripts/license.js --status</code>
+          </div>
+        </section>
+      </div>
+
+      <!-- خروجی و نسخهٔ اصلی -->
+      <div class="g-grid-bottom">
+        <section class="g-card">
+          <h2>خروجی موفق فعال‌سازی <span class="g-pill">آنچه باید ببینید</span></h2>
+          <div class="g-terminal">
+            <div class="title">$ start-demo.bat  /  docker compose up -d</div>
+            <div class="ok">[لایسنس] فعال است | مجوزدار: نام مشتری | طرح: professional | سقف کاربران: نامحدود | تاریخ صدور: ... | تاریخ انقضا: ...</div>
+            <div>Payesh Mosavabat v1.3.4 running on http://localhost:3340</div>
+            <div class="dim">Data directory: .../data-demo</div>
+          </div>
+          <div class="g-flow-mini" aria-hidden="true">
+            <span class="g-node seller">کلید PM1....</span>
+            <span class="g-arrow">←</span>
+            <span class="g-node">.env یا license.key</span>
+            <span class="g-arrow">←</span>
+            <span class="g-node ok">برنامه فعال شد</span>
+          </div>
+          <div class="g-note green">
+            <b>تمدید یا تغییر مدت لایسنس</b>
+            برای تمدید (مثلاً ۶ ماهه یا یک‌سالهٔ جدید) فقط کلید جدید صادر می‌شود؛ مقدار قبلی <code class="kbd">LICENSE_KEY</code> را با کلید جدید جایگزین کنید و برنامه را دوباره اجرا کنید. نیازی به نصب مجدد نیست.
+          </div>
+        </section>
+
+        <section class="g-card">
+          <h2>نسخهٔ اصلی روی سرور سازمان <span class="g-pill blue">On-Premise</span></h2>
+          <p class="g-sub">بستهٔ کامل نسخهٔ اصلی برای نصب روی سرور لینوکس با Docker Compose و Caddy (HTTPS خودکار) است.</p>
+          <ol class="g-steps-list">
+            <li>
+              <b>استخراج و تنظیم <code class="kbd">.env</code></b>
+              <p>بسته را Extract کنید، از <code class="kbd">.env.example</code> فایل <code class="kbd">.env</code> بسازید و این مقادیر را وارد کنید:</p>
+              <pre class="cmd"><code>APP_DOMAIN=payesh.example.com
+APP_URL=https://payesh.example.com
+LICENSE_KEY=PM1....</code></pre>
+            </li>
+            <li>
+              <b>نصب و راه‌اندازی</b>
+              <p>روی سرور لینوکس:</p>
+              <pre class="cmd"><code>chmod +x install.sh update.sh
+./install.sh</code></pre>
+            </li>
+            <li>
+              <b>فعال‌سازی یا بررسی لایسنس</b>
+              <p>در صورت نیاز، کلید را جداگانه فعال کنید (نام سرویس در نسخهٔ اصلی <code class="kbd">app</code> است):</p>
+              <pre class="cmd"><code>docker compose run --rm app node scripts/license.js --activate "PM1...."
+docker compose up -d
+docker compose run --rm app node scripts/license.js --status</code></pre>
+            </li>
+          </ol>
+          <div class="g-note amber">
+            <b>مستندات کامل در بستهٔ اصلی</b>
+            راهنمای نصب، راهنمای مدیر و کاربر، پشتیبان‌گیری، امنیت، پرسش‌های متداول و لایسنس در پوشهٔ <code class="kbd">docs/</code> بستهٔ اصلی قرار دارد.
+          </div>
+          <div class="g-note red">
+            <b>نکتهٔ امنیتی</b>
+            در همهٔ روش‌ها فقط کلید امضاشدهٔ <code class="kbd">PM1....</code> جابه‌جا می‌شود. کلید خصوصی فروشنده، پوشهٔ محرمانه و ابزار صدور لایسنس هرگز نباید روی سیستم مشتری کپی یا اجرا شود.
+          </div>
+        </section>
+      </div>
+
+      <!-- رفع اشکال -->
+      <section class="g-card" id="troubleshooting" style="margin-top:18px">
+        <h2>رفع اشکال رایج <span class="g-pill blue">قدم‌به‌قدم</span></h2>
+        <p class="g-sub">اگر در اجرای دمو یا فعال‌سازی به مشکلی خوردید، ابتدا موارد زیر را بررسی کنید.</p>
+
+        <div class="g-trouble-grid">
+          <div class="g-trouble-item">
+            <h4>start-demo.bat با خطا متوقف می‌شود</h4>
+            <p>در صورت بروز خطا، پنجره باز می‌ماند تا متن خطا را ببینید و برای پشتیبانی بفرستید. مطمئن شوید فایل ZIP را کامل Extract کرده‌اید و آن را از داخل ZIP اجرا نمی‌کنید؛ نسخهٔ Node را با <code class="kbd">node -v</code> بررسی کنید (باید ۲۴ یا جدیدتر باشد) و برای نصب بار اول اتصال اینترنت را چک کنید.</p>
+          </div>
+          <div class="g-trouble-item">
+            <h4>خطا در نصب وابستگی‌ها (npm)</h4>
+            <p>در حالت Node، بار اول باید وابستگی‌ها با <code class="kbd">npm ci --omit=dev</code> نصب شوند و به اینترنت سالم نیاز است. اگر نصب ناموفق بود، دوباره تلاش کنید یا از روش Docker استفاده کنید. نبود <code class="kbd">node_modules</code> کامل، معمولاً علت خطای «Cannot find module» است.</p>
+          </div>
+          <div class="g-trouble-item">
+            <h4>پورت ۳۳۴۰ اشغال است</h4>
+            <p>در ویندوز: <code class="kbd">start-demo.bat --port 3350</code>. در حالت Node: <code class="kbd">node scripts/start-demo-trial.js --port 3350</code>. در Docker: در فایل <code class="kbd">.env</code> مقدار <code class="kbd">DEMO_PORT=3350</code> را قرار دهید و <code class="kbd">docker compose up -d</code> را اجرا کنید؛ سپس آدرس را با پورت جدید باز کنید.</p>
+          </div>
+          <div class="g-trouble-item">
+            <h4>مرورگر صفحه را باز نمی‌کند</h4>
+            <p>پنجرهٔ اجرای برنامه را نبندید؛ تا زمانی که پنجره باز است سرور فعال می‌ماند. آدرس دقیق <code class="kbd">http://localhost:3340</code> را وارد کنید و چند ثانیه پس از اجرا صبر کنید. اگر پیام خطای دورهٔ آزمایشی را دیدید، یعنی ۳ روز تمام شده و باید کلید لایسنس را در <code class="kbd">.env</code> قرار دهید.</p>
+          </div>
+          <div class="g-trouble-item">
+            <h4>روی گوشی موبایل باز نمی‌شود</h4>
+            <p>گوشی و کامپیوتر باید به یک شبکهٔ Wi‑Fi وصل باشند و آدرس <code class="kbd">http://&lt;IP-کامپیوتر&gt;:3340</code> در مرورگر گوشی وارد شود. اگر ویندوز هشدار فایروال داد، به Node.js در شبکهٔ خصوصی اجازه دهید. برای نصب کامل PWA و اعلان‌های Web Push روی گوشی، HTTPS لازم است.</p>
+          </div>
+          <div class="g-trouble-item">
+            <h4>هشدار امنیتی ویندوز (SmartScreen)</h4>
+            <p>اگر بسته را از لینک رسمی فروشنده دریافت کرده‌اید، در پنجرهٔ هشدار روی More info و سپس Run anyway کلیک کنید. راه جایگزین، اجرای بسته با Docker است که به اجرای مستقیم فایل بچ نیازی ندارد.</p>
+          </div>
+          <div class="g-trouble-item">
+            <h4>شروع تازه با دادهٔ نمایشی جدید</h4>
+            <p>برنامه را ببندید و پوشهٔ <code class="kbd">data-demo</code> کنار بسته را حذف کنید (در Docker: <code class="kbd">docker compose down -v</code>). با اجرای بعدی، دادهٔ نمایشی و وضعیت دورهٔ آزمایشی از نو ساخته می‌شود.</p>
+          </div>
+          <div class="g-trouble-item">
+            <h4>خطای «کلید لایسنس نامعتبر است»</h4>
+            <p>کلید را کامل و بدون فاصلهٔ اضافه در یک خط قرار دهید (شروع با <code class="kbd">PM1.</code>). اگر از فایل <code class="kbd">.env</code> استفاده می‌کنید، مطمئن شوید نام فایل دقیقاً <code class="kbd">.env</code> است و در همان پوشهٔ <code class="kbd">package.json</code> قرار دارد. کلید متعلق به دامنه یا تاریخ منقضی‌شده هم ممکن است رد شود.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- آشنایی سریع با سامانه -->
+      <section class="g-card" style="margin-top:18px">
+        <h2>آشنایی سریع با محیط سامانه <span class="g-pill" style="background:var(--primary-soft);color:var(--primary-dark);border-color:#c7dcfb">راهنمای استفاده</span></h2>
+        <p class="g-sub">پس از ورود با حساب <code class="kbd">ceo</code>، این بخش‌ها را در منوی سمت راست می‌بینید:</p>
+        <div class="g-tour">
+          <div class="g-tour-img">
+            <img src="assets/img/dashboard.png" width="1600" height="900" alt="داشبورد سامانه پایش مصوبات" loading="lazy" />
+          </div>
+          <ul class="g-tour-steps">
+            <li><b>داشبورد</b>نمای کلی سازمان، پیشرفت وزن‌دار کل، مصوبات در جریان/انجام‌شده/عقب‌افتاده و مقایسهٔ عملکرد مدیران.</li>
+            <li><b>مصوبات</b>فهرست همهٔ مصوبات با فیلتر وضعیت، جست‌وجو، مسئول، مهلت و خروجی اکسل.</li>
+            <li><b>صورت‌جلسه‌ها</b>ثبت جلسه با تاریخ شمسی، شماره، متن صورت‌جلسه و پیوست‌ها؛ و در صورت فعال بودن هوش مصنوعی، استخراج خودکار مصوبات از متن.</li>
+            <li><b>جزئیات مصوبه</b>زیرفعالیت‌ها، وزن‌دهی چهارمعیاره، درصد پیشرفت اعلامی (۱ تا ۹۹٪) یا تیک انجام (۱۰۰٪)، یادداشت‌ها و تاریخچه.</li>
+            <li><b>افراد و چارت / تنظیمات</b>مدیریت کاربران و نقش‌ها (مدیرعامل، جانشین، مدیر، کارشناس)، تنظیمات هوش مصنوعی، اعلان‌ها و پشتیبان‌گیری.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- دکمه‌های پایانی -->
+      <div class="g-back">
+        <a class="btn btn-primary btn-lg" data-demo-link href="downloads/payesh-demo-1.3.4.zip" download>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+          دانلود بستهٔ دمو (<span data-demo-size-short>۱٫۲ مگابایت</span>)
+        </a>
+        <a class="btn btn-ghost btn-lg" href="index.html#demo">بازگشت به بخش دمو</a>
+        <a class="btn btn-ghost btn-lg" href="index.html#pricing">خرید نسخهٔ اصلی</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="g-footer">
+    <div class="container">
+      <span>راهنمای اجرای دمو و فعال‌سازی لایسنس · نسخهٔ <span data-version>۱.۳.۴</span></span>
+      <span><a href="index.html">صفحهٔ اصلی</a> · <a href="index.html#faq">پرسش‌های متداول</a></span>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
